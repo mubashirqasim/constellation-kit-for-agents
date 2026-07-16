@@ -1,0 +1,92 @@
+# Conventions - shared across all components
+
+These apply everywhere. Component-specific conventions live in each component's own `AGENTS.md` and win
+only where they are strictly more specific.
+
+## Documentation standard
+
+- Every repository root and documented component has a canonical **`AGENTS.md`**. Add `CLAUDE.md`, Copilot instructions, or another
+  provider file only when useful, and keep it a short pointer rather than a second policy copy.
+  Multi-component repos may nest `AGENTS.md` per meaningful scope.
+- Each primary guide opens with a **Constellation** block: where am I, what I own, what I do NOT
+  own (→ which sibling), and a link back to `../{{HUB_DIR}}`.
+- Charts are **optional and human-facing** (`project_chart.html` per repo, `system_chart.html` in
+  the hub) - not agent context.
+- The nearest scoped `AGENTS.md` specializes local commands and conventions. Root/hub guidance
+  still owns shared guardrails, routing, topology, and cross-boundary contracts.
+- **Living docs:** after a major development, update the {{REPO_OR_FOLDER}}'s `AGENTS.md`, and (if
+  a contract/topology changed) the matching hub doc here. Commit them together.
+
+## House style
+
+- {{HOUSE_STYLE}}
+- {{PRODUCT_STANCE}}  <!-- e.g. "a tool, not an adviser"; educational framing; no fabricated data -->
+
+## Secrets & sensitive data
+
+- `.env` / `.Renviron` are **git-ignored wherever they are used** - never commit them.
+- {{SENSITIVE_DATA_POLICY}}  <!-- what data is regulated; encryption at rest; retention; who can see it -->
+- API keys live only in the runtime env of the machine that needs them (see `TOPOLOGY.md`).
+
+## Inputs, generated artifacts, and retention
+
+- **Source-of-truth inputs:** {{SOURCE_INPUTS_POLICY}}
+- **Generated outputs:** {{GENERATED_OUTPUTS_POLICY}}  <!-- what is generated, ignored/committed, and exact regeneration command -->
+- **Private/local-only paths:** {{PRIVATE_PATHS_POLICY_OR_NA}}
+- **Retention/deletion:** {{RETENTION_POLICY_OR_NA}}
+- Never hand-edit a generated copy when a named source and regeneration command exist.
+
+## Guardrails (what NOT to do)
+
+The **full** list. For sensitive/regulated systems the top 3-5 of these are also surfaced as the
+guardrails block at the top of `../AGENTS.md` (and the root `AGENTS.md` in single-repo mode) - keep
+the two in sync.
+
+<!-- KIT:REPEAT one bullet per guardrail -->
+- {{GUARDRAIL}}
+<!-- /KIT:REPEAT -->
+
+## Git & branches
+
+<!-- KIT: multi-repo: each repo has its own remote and branch model. single-repo: one repo, one
+     remote; components are folders sharing the branch model below. -->
+- {{GIT_TOPOLOGY_LINE}}  <!-- e.g. "One repo (`{{project_slug}}`), one remote." or "N independent repos, each with its own remote." -->
+- Work on **{{DEV_BRANCH}}** or a feature branch; merge to **{{DEPLOY_BRANCH}}** when stable.
+- Commit when the user asks; preserve unrelated work and stage only intended files.
+- Conventional commit messages (`feat(...)`, `fix(...)`, `docs:`); agents add a
+  `Co-Authored-By` trailer only when the project requires it. Agents never push without being asked.
+
+## Tooling & compute
+
+- **Build what the job needs, in any language.** This project is polyglot - create tools in R,
+  Python, Bash, Docker, SQL, or whatever fits, and use the compute the work requires (install
+  packages, build/run containers, start background jobs, schedule tasks, drive a GPU). You do not
+  need permission to *build*.
+- **Reproducible:** pin dependencies and capture the runtime so the next agent can rebuild it -
+  a `requirements.txt` / `renv.lock` / lockfile, a `Dockerfile`, or a documented run command.
+  {{TOOLING_REPRO_NOTE_OR_NA}}
+- **Recorded:** a new runtime, container, scheduler, or heavy/long-running job goes in
+  `TOPOLOGY.md` (or the topology summary in `../AGENTS.md`) - living-docs rule.
+- This freedom is about *building*; it does **not** loosen the guardrails on *outward-facing /
+  destructive* actions (publish, push, delete, file, touch regulated data) - those still need
+  explicit approval.
+
+## Testing & safety
+
+- **Fast check:** `{{FAST_CHECK_COMMAND}}` - {{FAST_CHECK_SCOPE}}.
+- **Full/release check:** `{{FULL_CHECK_COMMAND_OR_NA}}`.
+- Contract changes must update and run `{{CONTRACT_TEST_COMMAND_OR_TODO}}`.
+- Commands that require unavailable services, credentials, private data, or production access are
+  reported as not run; they are not silently replaced with guesses.
+
+## Approval gates
+
+<!-- KIT:REPEAT one row per consequential outward/destructive action. Use "none" only deliberately. -->
+| Action | Approval required | Safe default |
+|--------|-------------------|--------------|
+| {{GATED_ACTION}} | {{GATED_APPROVER_AND_WHEN}} | {{GATED_SAFE_DEFAULT}} |
+<!-- /KIT:REPEAT -->
+
+## Naming
+
+- {{NAMING_NOTES}}  <!-- folder/remote conventions; record any name-vs-remote mismatch -->

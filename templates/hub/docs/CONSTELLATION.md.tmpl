@@ -1,0 +1,32 @@
+# Constellation - the {{REPO_OR_FOLDER_PLURAL}} in detail
+
+<!-- KIT: On-demand doc (full hub only). Generate it when the constellation table in AGENTS.md is
+     too terse - i.e. components need per-part detail beyond one table row. Otherwise skip it; the
+     AGENTS.md table is the summary. Do not restate the whole system here - go straight to detail. -->
+
+Per-component detail. The one-line summary and the map live in `../AGENTS.md`; the interfaces
+between parts are in `DATA_CONTRACTS.md`.
+
+<!-- KIT:REPEAT one section per component -->
+## {{REPO_INDEX}}. {{REPO_NAME}} - {{REPO_ROLE_SUMMARY}}
+
+- **What:** {{REPO_WHAT}}
+- **Stack:** {{REPO_STACK}}
+- **Sub-components (own AGENTS.md):** {{REPO_SUBCOMPONENTS_OR_NA}}
+- **Its role in the system:** {{REPO_ROLE_DETAIL}} (producer / consumer / engine / worker /
+  library).
+- **Branch(es):** {{REPO_BRANCHES}}.
+<!-- /KIT:REPEAT -->
+
+## Machines (see TOPOLOGY.md for detail)
+
+<!-- KIT:REPEAT one bullet per machine/environment -->
+- **{{MACHINE_NAME}}:** {{MACHINE_RUNS}}
+<!-- /KIT:REPEAT -->
+- **External:** {{EXTERNAL_SERVICES}}.
+
+## What is NOT shared
+
+{{NOT_SHARED_NOTE}} — parts that look like they share an implementation but are deliberately
+separate. If a change must apply to more than one, change each deliberately. The only
+machine-enforced couplings are the contracts in `DATA_CONTRACTS.md`.

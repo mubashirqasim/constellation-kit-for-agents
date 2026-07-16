@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>constellation-kit — Overview Chart</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0d1117; color: #e6edf3;
+    padding: 32px 24px; min-height: 100vh;
+  }
+  h1 { text-align: center; font-size: 1.7rem; font-weight: 600; color: #f0f6fc; margin-bottom: 6px; letter-spacing: 0.5px; }
+  h1 .kit { color: #d2a8ff; }
+  .subtitle { text-align: center; font-size: 0.82rem; color: #8b949e; margin-bottom: 24px; }
+
+  .chart { max-width: 1120px; margin: 0 auto; }
+
+  /* ── hero ── */
+  .hero {
+    max-width: 940px; margin: 0 auto 26px; text-align: center;
+    background: radial-gradient(ellipse at top, #1a1030 0%, #120c20 70%);
+    border: 1px solid #3a1a5a; border-radius: 12px; padding: 18px 24px;
+  }
+  .hero .h-title { font-size: 1rem; font-weight: 700; color: #d2a8ff; letter-spacing: 0.3px; }
+  .hero .h-sub { font-size: 0.78rem; color: #b9a9d6; margin-top: 7px; line-height: 1.6; }
+  .hero .chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 13px; }
+  .chip { font-size: 0.64rem; font-weight: 600; color: #c9d1d9; background: #161b22; border: 1px solid #30363d; border-radius: 20px; padding: 3px 11px; }
+
+  /* ── section labels ── */
+  .section-label {
+    text-align: center; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 4px 14px; border-radius: 20px; margin: 26px auto 14px; display: table;
+  }
+  .sl-ideas { background: #52185a; color: #d2a8ff; }
+  .sl-anat  { background: #1f4068; color: #58a6ff; }
+  .sl-topo  { background: #14453f; color: #56d4dd; }
+  .sl-disc  { background: #1a3a2a; color: #3fb950; }
+  .sl-guard { background: #5a1a1a; color: #ff7b72; }
+  .sl-flow  { background: #21262d; color: #8b949e; }
+
+  /* ── generic cards grid ── */
+  .grid { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .card { border-radius: 10px; border: 1px solid; padding: 13px 16px; width: 340px; }
+  .card .c-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 5px; opacity: 0.8; }
+  .card .c-title { font-size: 0.9rem; font-weight: 700; line-height: 1.3; }
+  .card .c-desc { font-size: 0.72rem; margin-top: 6px; color: #8b949e; line-height: 1.55; }
+  .card code { font-family: 'Cascadia Code','Consolas',monospace; font-size: 0.68rem; color: #7ee787; }
+
+  .theme-purple { background: #1a0a2a; border-color: #3a1a5a; } .theme-purple .c-title { color: #d2a8ff; } .theme-purple .c-label { color: #b07cff; }
+  .theme-blue   { background: #0d2136; border-color: #1f4068; } .theme-blue .c-title { color: #79c0ff; } .theme-blue .c-label { color: #58a6ff; }
+  .theme-green  { background: #0f2a1f; border-color: #1a4731; } .theme-green .c-title { color: #7ee787; } .theme-green .c-label { color: #3fb950; }
+  .theme-gold   { background: #2a220a; border-color: #5a4a1a; } .theme-gold .c-title { color: #e3b341; } .theme-gold .c-label { color: #d4a017; }
+  .theme-red    { background: #2a0f0f; border-color: #5a1a1a; } .theme-red .c-title { color: #ff7b72; } .theme-red .c-label { color: #f85149; }
+  .theme-teal   { background: #0d2422; border-color: #14453f; } .theme-teal .c-title { color: #56d4dd; } .theme-teal .c-label { color: #3ab7c0; }
+  .theme-slate  { background: #161b22; border-color: #30363d; } .theme-slate .c-title { color: #e6edf3; } .theme-slate .c-label { color: #8b949e; }
+
+  /* ── anatomy diagram ── */
+  .anat { max-width: 900px; margin: 0 auto; }
+  .hub-box {
+    max-width: 560px; margin: 0 auto; border-radius: 12px; border: 1px solid #3a1a5a;
+    background: radial-gradient(ellipse at top, #1e1236 0%, #160e28 70%); padding: 14px 20px; text-align: center;
+  }
+  .hub-box .hb-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #b07cff; }
+  .hub-box .hb-title { font-size: 0.95rem; font-weight: 700; color: #d2a8ff; margin-top: 3px; }
+  .hub-box .hb-docs { font-family: 'Consolas',monospace; font-size: 0.63rem; color: #9d8bbf; margin-top: 7px; line-height: 1.6; }
+  .connector { display: flex; justify-content: center; margin: 6px 0; }
+  .connector .vert { width: 2px; height: 22px; background: #30363d; }
+  .contract-band {
+    max-width: 620px; margin: 0 auto; border: 1px dashed #5a4a1a; background: #201a0a; border-radius: 10px;
+    padding: 9px 14px; text-align: center; font-size: 0.7rem; color: #e3b341;
+  }
+  .contract-band b { color: #f0d488; }
+  .siblings { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 4px; }
+  .sib { border-radius: 9px; border: 1px solid #1f4068; background: #0d2136; padding: 11px 14px; width: 210px; text-align: center; }
+  .sib .s-name { font-family: 'Consolas',monospace; font-size: 0.78rem; font-weight: 700; color: #79c0ff; }
+  .sib .s-role { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #58a6ff; margin: 3px 0; }
+  .sib .s-desc { font-size: 0.66rem; color: #8b949e; line-height: 1.45; }
+  .anat-note { text-align: center; font-size: 0.66rem; color: #6e7681; margin-top: 12px; line-height: 1.6; }
+  .anat-note code { font-family: 'Consolas',monospace; color: #7ee787; }
+
+  /* ── topology mini-trees ── */
+  .tree { font-family: 'Cascadia Code','Consolas',monospace; font-size: 0.66rem; color: #9d8bbf; line-height: 1.65; margin-top: 8px; white-space: pre; text-align: left; }
+  .tree .h { color: #d2a8ff; } .tree .r { color: #79c0ff; } .tree .c { color: #7ee787; }
+
+  /* ── pipeline strip ── */
+  .pipeline { display: flex; align-items: stretch; gap: 0; justify-content: center; flex-wrap: wrap; }
+  .stage { border-radius: 8px; border: 1px solid #30363d; background: #161b22; padding: 12px 14px; width: 205px; text-align: center; }
+  .stage .st-num { font-size: 0.6rem; font-weight: 700; opacity: 0.55; margin-bottom: 3px; }
+  .stage .st-name { font-size: 0.8rem; font-weight: 700; color: #e6edf3; }
+  .stage .st-desc { font-size: 0.64rem; color: #8b949e; margin-top: 4px; line-height: 1.45; }
+  .st-arrow { color: #30363d; font-size: 1.2rem; padding: 0 6px; align-self: center; }
+  .stage.a { border-color: #3a1a5a; } .stage.a .st-name { color: #d2a8ff; }
+  .stage.b { border-color: #1f4068; } .stage.b .st-name { color: #79c0ff; }
+  .stage.c { border-color: #1a4731; } .stage.c .st-name { color: #7ee787; }
+  .stage.d { border-color: #5a4a1a; } .stage.d .st-name { color: #e3b341; }
+
+  .legend { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 34px; padding-top: 20px; border-top: 1px solid #21262d; }
+  .leg-item { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: #8b949e; }
+  .leg-dot { width: 10px; height: 10px; border-radius: 3px; }
+  .foot { text-align: center; font-size: 0.66rem; color: #6e7681; margin-top: 22px; }
+</style>
+</head>
+<body>
+
+<h1>✦ <span class="kit">constellation-kit</span></h1>
+<div class="subtitle">A connected guidance layer for agentic coding across simple, single-repo, and multi-repo projects &nbsp;·&nbsp; Updated 15 Jul 2026</div>
+
+<div class="chart">
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <div class="h-title">✦ A shared project nervous system → the right purpose, scope, guardrail, command, and contract in one hop</div>
+    <div class="h-sub">
+      Use one canonical, agent-neutral <b>AGENTS.md</b>. Keep a simple project simple; add scoped guides
+      only where commands, ownership, data or risk differ; add a docs-only <b>hub</b> only when multiple
+      components create real routing and contract questions. Retrofit existing projects through
+      reconnaissance and merge — never architecture change by assumption.
+    </div>
+    <div class="chips">
+      <span class="chip">Simple · single-repo · multi-repo</span>
+      <span class="chip">New or existing project</span>
+      <span class="chip">Owned contracts</span>
+      <span class="chip">Guardrails-first</span>
+      <span class="chip">Real run + verify commands</span>
+      <span class="chip">Inputs · artifacts · approval gates</span>
+    </div>
+  </div>
+
+  <!-- ── THE LOAD-BEARING IDEAS ── -->
+  <div class="section-label sl-ideas">The load-bearing ideas</div>
+  <div class="grid">
+    <div class="card theme-purple">
+      <div class="c-label">1 · Decompose</div>
+      <div class="c-title">By independent lifecycle, not by tech</div>
+      <div class="c-desc">Name parts by role — producer, consumer, engine, worker, library, hub. Polyglot by design: build each part (and each tool) in whatever fits.</div>
+    </div>
+    <div class="card theme-gold">
+      <div class="c-label">2 · Contracts</div>
+      <div class="c-title">Contracts are the only coupling</div>
+      <div class="c-desc">Every talking pair gets an interface, a direction, exactly one owner, and an enforcement (a test / schema / CI). Everything else is private.</div>
+    </div>
+    <div class="card theme-blue">
+      <div class="c-label">3 · Routing</div>
+      <div class="c-title">"Which part does this task belong to?"</div>
+      <div class="c-desc">A scannable routing table sends any task to the right repo and files. Rows that cross a contract are marked <b>both</b>.</div>
+    </div>
+    <div class="card theme-green">
+      <div class="c-label">4 · Docs standard</div>
+      <div class="c-title"><code>AGENTS.md</code> is canonical and scoped</div>
+      <div class="c-desc">Provider files are optional pointers. The nearest scoped guide specializes local work; root/hub rules retain shared guardrails and contracts.</div>
+    </div>
+    <div class="card theme-red">
+      <div class="c-label">5 · Guardrails</div>
+      <div class="c-title">Hard rules at the top, for sensitive domains</div>
+      <div class="c-desc">3–5 concrete, testable rules surface above the map: never publish/push/file without approval; every figure traces to a source; compute, don't advise.</div>
+    </div>
+    <div class="card theme-slate">
+      <div class="c-label">6 · Living docs</div>
+      <div class="c-title">Keep it true, or it misleads</div>
+      <div class="c-desc">Part of "done": a change isn't complete until the docs it invalidated — the hub doc + the affected <code>AGENTS.md</code> — are fixed in the same commit.</div>
+    </div>
+  </div>
+
+  <!-- ── ANATOMY ── -->
+  <div class="section-label sl-anat">The anatomy — a hub and its siblings</div>
+  <div class="anat">
+    <div class="hub-box">
+      <div class="hb-label">The hub · docs only</div>
+      <div class="hb-title">&lt;project&gt;_meta &nbsp;/&nbsp; _meta</div>
+      <div class="hb-docs">AGENTS.md &nbsp;·&nbsp; DATA_CONTRACTS.md &nbsp;·&nbsp; CONVENTIONS.md<br>(+ CONSTELLATION · TOPOLOGY · ROUTING · GLOSSARY on demand)</div>
+    </div>
+    <div class="connector"><div class="vert"></div></div>
+    <div class="contract-band">⇅ the only coupling — <b>owned, enforced contracts</b> (a DB table · a queue · an API · a file/schema)</div>
+    <div class="connector"><div class="vert"></div></div>
+    <div class="siblings">
+      <div class="sib">
+        <div class="s-name">producer</div>
+        <div class="s-role">writes the data</div>
+        <div class="s-desc">generates artifacts others consume; owns its side of a contract</div>
+      </div>
+      <div class="sib">
+        <div class="s-name">consumer</div>
+        <div class="s-role">reads / user surface</div>
+        <div class="s-desc">the downstream reader or UI; often owns the shared schema</div>
+      </div>
+      <div class="sib">
+        <div class="s-name">engine</div>
+        <div class="s-role">heavy compute</div>
+        <div class="s-desc">specialised compute invoked across a queue; otherwise standalone</div>
+      </div>
+    </div>
+    <div class="anat-note">
+      Every sibling carries a canonical <code>AGENTS.md</code> opening with a <b>Constellation block</b>:
+      <i>where am I · what I own · what I do NOT own (→ which sibling) · link back to the hub.</i><br>
+      An agent that lands in the wrong repo re-routes in one read.
+    </div>
+  </div>
+
+  <!-- ── THREE SHAPES ── -->
+  <div class="section-label sl-topo">Three project shapes — choose the smallest truthful one</div>
+  <div class="grid">
+    <div class="card theme-green" style="width:340px;">
+      <div class="c-label">Simple repo</div>
+      <div class="c-title">One component, no hub</div>
+      <div class="c-desc">A canonical root guide; nested guidance only for a meaningfully different or risky scope.</div>
+      <div class="tree"><span class="r">&lt;ROOT&gt;/</span>
+├─ <span class="c">AGENTS.md</span>      canonical guide
+├─ product files
+└─ scoped-area/
+   └─ AGENTS.md   optional</div>
+    </div>
+    <div class="card theme-teal" style="width:340px;">
+      <div class="c-label">Single-repo constellation</div>
+      <div class="c-title">One repo, component folders</div>
+      <div class="c-desc">Shared lifecycle and branch model; root routing plus a docs-only <code>_meta/</code> hub.</div>
+      <div class="tree"><span class="r">&lt;ROOT&gt;/</span>          one repo
+├─ <span class="c">AGENTS.md</span>      root router
+├─ <span class="h">_meta/</span>         hub
+├─ component-1/
+└─ component-2/</div>
+    </div>
+    <div class="card theme-blue" style="width:340px;">
+      <div class="c-label">Multi-repo</div>
+      <div class="c-title">Independent repos, own remotes</div>
+      <div class="c-desc">Parts ship on their own clocks (stack / machine / deploy cadence). The hub is a sibling repo.</div>
+      <div class="tree"><span class="r">&lt;ROOT&gt;/</span>
+├─ <span class="h">&lt;project&gt;_meta/</span>   hub (own repo)
+├─ repo-1/            producer
+├─ repo-2/            consumer
+└─ repo-3/            engine</div>
+    </div>
+  </div>
+
+  <!-- ── PROGRESSIVE DISCLOSURE ── -->
+  <div class="section-label sl-disc">Progressive disclosure — pay for the context you use</div>
+  <div class="grid">
+    <div class="card theme-green" style="width:360px;">
+      <div class="c-label">One-hop context</div>
+      <div class="c-title"><code>AGENTS.md</code> is all you need for ~90% of tasks</div>
+      <div class="c-desc">Map + contracts-in-one-breath + routing + conventions + guardrails. The <code>docs/*</code> are detail, read on demand — they never re-summarise the system.</div>
+    </div>
+    <div class="card theme-purple" style="width:360px;">
+      <div class="c-label">Lite → full</div>
+      <div class="c-title">Doc count scales with complexity</div>
+      <div class="c-desc"><b>Lite hub</b> (≤3 parts / ≤2 contracts): 4 files. Split <code>CONSTELLATION / TOPOLOGY / ROUTING / GLOSSARY</code> out only when they outgrow their inline summary. Measured ~64% lighter read-path at small scale.</div>
+    </div>
+  </div>
+
+  <!-- ── GUARDRAILS & TOOLING ── -->
+  <div class="section-label sl-guard">Guardrails-first · polyglot tooling</div>
+  <div class="grid">
+    <div class="card theme-red" style="width:360px;">
+      <div class="c-label">Gate the outward-facing</div>
+      <div class="c-title">Publish · push · delete · file · regulated data</div>
+      <div class="c-desc">These need explicit approval. For sensitive domains the hard rules sit at the very top of the canonical root/hub <code>AGENTS.md</code> — the first thing an agent reads.</div>
+    </div>
+    <div class="card theme-gold" style="width:360px;">
+      <div class="c-label">Empower the build</div>
+      <div class="c-title">Any language · the compute the job needs</div>
+      <div class="c-desc">Create tools in R / Python / Bash / Docker / SQL and use required compute (containers, schedulers, background jobs, GPU). Kept <b>reproducible</b> (pinned deps / Dockerfile) and <b>recorded</b> in TOPOLOGY.</div>
+    </div>
+  </div>
+
+  <!-- ── WORKFLOW ── -->
+  <div class="section-label sl-flow">The workflow — reconnaissance or intake to living docs</div>
+  <div class="pipeline">
+    <div class="stage a">
+      <div class="st-num">01</div>
+      <div class="st-name">Discover</div>
+      <div class="st-desc">Existing: inspect first. New: interview. Separate observed facts from unknowns.</div>
+    </div>
+    <div class="st-arrow">→</div>
+    <div class="stage b">
+      <div class="st-num">02</div>
+      <div class="st-name">Confirm shape</div>
+      <div class="st-desc">simple / single / multi, ownership, contracts, guardrails — get a yes</div>
+    </div>
+    <div class="st-arrow">→</div>
+    <div class="stage c">
+      <div class="st-num">03</div>
+      <div class="st-name">Merge or generate</div>
+      <div class="st-desc">preserve existing guidance; add the smallest AGENTS.md-first layer</div>
+    </div>
+    <div class="st-arrow">→</div>
+    <div class="stage d">
+      <div class="st-num">04</div>
+      <div class="st-name">Verify + keep true</div>
+      <div class="st-desc">links, commands, contracts, tests and docs — all part of "done"</div>
+    </div>
+  </div>
+
+  <!-- ── LEGEND ── -->
+  <div class="legend">
+    <div class="leg-item"><div class="leg-dot" style="background:#3a1a5a;"></div> Hub / methodology</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#1f4068;"></div> Repo / consumer</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#1a4731;"></div> Producer / data</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#5a4a1a;"></div> Contract / tooling</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#5a1a1a;"></div> Guardrails</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#14453f;"></div> Single-repo topology</div>
+  </div>
+
+  <div class="foot">constellation-kit · MIT licensed · portable AGENTS.md-first guidance for any project · use apply-constellation for new or existing work</div>
+
+</div>
+</body>
+</html>

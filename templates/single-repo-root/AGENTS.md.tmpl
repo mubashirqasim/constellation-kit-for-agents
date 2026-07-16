@@ -1,0 +1,26 @@
+# {{PROJECT}}
+
+{{PROJECT_PURPOSE}}
+
+Root entrypoint for humans and AI agents. The system-level source of truth is the hub:
+**`{{HUB_DIR}}/AGENTS.md`** - the
+map, the contract(s), routing, topology and conventions. This is a **single-repo constellation**:
+`{{HUB_DIR}}` (hub, docs only)<!-- KIT:REPEAT , `{{REPO_NAME}}` ({{REPO_ONE_LINER}}) --><!-- /KIT:REPEAT --> are all folders in this one repo, one remote, one branch model.
+
+<!-- KIT: include this guardrails block ONLY for sensitive/regulated domains (INTAKE §F);
+     otherwise delete it. Same rules as the top of {{HUB_DIR}}/AGENTS.md - keep them in sync. -->
+## Guardrails (non-negotiable, wherever you are working)
+
+{{GUARDRAILS_BLOCK}}  <!-- 3-5 numbered, concrete, testable rules from INTAKE Q24. -->
+
+## Which folder?
+
+<!-- KIT:REPEAT one bullet per component folder -->
+- {{FOLDER_INTENT}} -> `{{REPO_NAME}}/`
+<!-- /KIT:REPEAT -->
+- Anything **crossing** the boundary, or the map -> `{{HUB_DIR}}/`
+
+Full routing: `{{HUB_DIR}}/AGENTS.md` (or `{{HUB_DIR}}/docs/ROUTING.md` if present).
+
+The nearest scoped `AGENTS.md` specializes local commands and conventions. The guardrails above
+and the hub's cross-boundary rules still apply everywhere.

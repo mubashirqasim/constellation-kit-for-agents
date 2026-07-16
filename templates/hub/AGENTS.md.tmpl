@@ -1,0 +1,94 @@
+# {{PROJECT}} - Agent Guide (the hub)
+
+Canonical, system-level guidance for humans and AI agents working anywhere in {{PROJECT}}. This
+`AGENTS.md` is the source of truth; provider-specific files, if present, only point here. The hub
+({{HUB_DIR}}) is **docs only** - actual work happens in the sibling
+{{REPO_OR_FOLDER_PLURAL}} below.
+
+**What this system is:** {{PROJECT_PURPOSE}}
+
+> **First question: which {{REPO_OR_FOLDER}} does this task belong to?** Scan the routing rows
+> here (or `docs/ROUTING.md` if it exists), open that {{REPO_OR_FOLDER}}, and follow *its*
+> `AGENTS.md`. Come back here only for anything that crosses a boundary.
+>
+> **Read-path (keep it cheap):** for most tasks, the target {{REPO_OR_FOLDER}}'s `AGENTS.md` is
+> all you need. Open the hub `docs/*` only for the precise contract detail, the machine topology,
+> or a cross-repo question. The `*.html` charts are pictures for humans - **not** agent context.
+> The nearest scoped `AGENTS.md` may specialize local commands and conventions; this hub retains
+> authority for shared guardrails, routing, topology, and cross-boundary contracts.
+
+<!-- KIT: include the following guardrails block ONLY if INTAKE §F flagged sensitive/regulated
+     data; otherwise delete this whole block. {{GUARDRAILS_BLOCK_OR_EMPTY}} -->
+## Guardrails (read before touching any figure)
+
+{{GUARDRAILS_BLOCK}}  <!-- 3-5 numbered, concrete, testable rules from INTAKE Q24. Full detail in docs/CONVENTIONS.md. -->
+<!-- KIT: end guardrails block -->
+
+## The constellation - the {{REPO_OR_FOLDER_PLURAL}}, one system
+
+{{TOPOLOGY_ONE_LINER}}  <!-- multi-repo: "All live as sibling folders under {{ROOT_PATH}} and are
+independent git repos (no submodules)." | single-repo: "One git repo ({{ROOT_PATH}}), one remote
+({{SHARED_REMOTE}}); the components are top-level folders referenced by relative path." -->
+
+<!-- KIT:REPEAT one row per component. Remote column: the repo's remote (multi-repo) or "folder"
+     (single-repo). -->
+| {{REPO_OR_FOLDER_TITLE}} | Folder | Role | Stack | Branch | {{REMOTE_OR_LOCATION}} |
+|------|--------|------|-------|--------|--------|
+| **{{REPO_TITLE}}** | `{{REPO_NAME}}` | {{REPO_ROLE_SUMMARY}} | {{REPO_STACK}} | {{REPO_BRANCHES}} | `{{REPO_REMOTE_OR_FOLDER}}` |
+<!-- /KIT:REPEAT -->
+
+## How the {{REPO_OR_FOLDER_PLURAL}} connect ({{N_CONTRACTS}} contract(s))
+
+Full detail in **`docs/DATA_CONTRACTS.md`**. In one breath:
+
+<!-- KIT:REPEAT one item per contract -->
+1. **{{CONTRACT_NAME}}** - {{CONTRACT_ONE_LINER}} (owner: `{{CONTRACT_OWNER}}`).
+<!-- /KIT:REPEAT -->
+
+These contracts are the **only** coupling. Everything else in each {{REPO_OR_FOLDER}} is private.
+
+## Routing - "I want to ..."
+
+<!-- KIT:REPEAT one row per common task; mark cross-repo rows "both". Keep this the 10-second
+     scan; if it overflows, move the full table to docs/ROUTING.md and leave the top rows here. -->
+| Task | Go to | Key files |
+|------|-------|-----------|
+| {{TASK}} | `{{TASK_REPO}}` | {{TASK_FILES}} |
+<!-- /KIT:REPEAT -->
+| Deploy / machines / schedulers / env | this hub | `docs/TOPOLOGY.md` (or the topology summary below) |
+| Anything spanning {{REPO_OR_FOLDER_PLURAL}} / "who owns this?" | this hub | `docs/DATA_CONTRACTS.md`, `docs/ROUTING.md` |
+
+## System conventions (apply in every {{REPO_OR_FOLDER}})
+
+See `docs/CONVENTIONS.md` for the full list. The non-negotiables:
+
+- **Docs standard:** every {{REPO_OR_FOLDER}} has a canonical `AGENTS.md`; optional provider files
+  are short pointers only. Each component guide opens with a **Constellation** block pointing here.
+- **House style:** {{HOUSE_STYLE_ONE_LINER}}
+- **Tooling & compute:** polyglot - build tools in any language (R/Python/Bash/Docker/…) and use
+  the compute the job needs; keep it reproducible + recorded in `TOPOLOGY.md`. Guardrails still
+  gate outward-facing/destructive actions.
+- **Secrets** stay out of git (`.env` / `.Renviron` ignored). {{SENSITIVE_DATA_ONE_LINER}}
+- **Artifacts:** {{ARTIFACT_POLICY_ONE_LINER}}  <!-- name source of truth, generated outputs, regeneration command, private/local-only paths -->
+- **Branches:** {{BRANCH_ONE_LINER}}  <!-- multi-repo: per-repo dev→deploy | single-repo: one shared model -->
+- **Approval gates:** {{APPROVAL_GATES_ONE_LINER}}  <!-- publish/deploy/file/email/delete/migrate/DNS/etc. -->
+
+## System verification
+
+{{SYSTEM_VERIFY_COMMANDS}}  <!-- exact cheap cross-component/contract checks, or N/A + why -->
+
+## Keep the hub current
+
+A change is not done until the docs it invalidates are updated. A contract change moves the
+contract doc, owning schema/spec, producer, consumer, enforcement tests, and affected guides in
+the same change. Hub docs that exist:
+
+<!-- KIT: list only the docs this hub actually generated (lite hub omits several). -->
+- `docs/DATA_CONTRACTS.md` - the interfaces, precisely *(always)*
+- `docs/CONVENTIONS.md` - shared standards + guardrails detail *(always)*
+- `docs/CONSTELLATION.md` - the {{REPO_OR_FOLDER_PLURAL}} + machines map *(if present)*
+- `docs/TOPOLOGY.md` - machines, schedulers, env, deploy *(if present)*
+- `docs/ROUTING.md` - the full "where does this go" lookup *(if present)*
+- `docs/GLOSSARY.md` - shared vocabulary *(if present)*
+- `ROADMAP.md` - system-level status *(if present)*
+- `system_chart.html` - optional visual map *(humans only)*

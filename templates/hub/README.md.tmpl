@@ -1,0 +1,40 @@
+# {{PROJECT}} - system hub ({{HUB_DIR}})
+
+The front door for {{PROJECT}}, which spans **{{N_REPOS}} {{REPO_OR_FOLDER_PLURAL}}** plus this
+docs hub. There is **no product code here** - only the map, the contracts, the topology, and the
+routing, so any human or agent can find the right place to work.
+
+> Agents: the source of truth is **[`AGENTS.md`](AGENTS.md)** - start there. This README is the
+> human-facing map.
+
+## The {{REPO_OR_FOLDER_PLURAL}}
+
+```
+{{ROOT_PATH}}\
+├── {{HUB_DIR}}\            ← you are here (docs hub)
+<!-- KIT:REPEAT one line per component -->
+├── {{REPO_NAME}}\           {{REPO_ONE_LINER}}
+<!-- /KIT:REPEAT -->
+```
+
+<!-- KIT:REPEAT one row per component. Remote column: link (multi-repo) or "folder" (single-repo). -->
+| {{REPO_OR_FOLDER_TITLE}} | Does | Read its | {{REMOTE_OR_LOCATION}} |
+|------|------|----------|--------|
+| [{{REPO_NAME}}](../{{REPO_NAME}}) | {{REPO_DOES}} | `AGENTS.md` | {{REPO_REMOTE_LINK_OR_FOLDER}} |
+<!-- /KIT:REPEAT -->
+
+## Where to look
+
+| You want... | Open |
+|-------------|------|
+| The map, contracts-in-brief, routing (the one-hop context) | [`AGENTS.md`](AGENTS.md) |
+| The precise interfaces between {{REPO_OR_FOLDER_PLURAL}} | [`docs/DATA_CONTRACTS.md`](docs/DATA_CONTRACTS.md) |
+| Shared conventions, house style & guardrails | [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md) |
+| Machines, schedulers, env *(if present)* | [`docs/TOPOLOGY.md`](docs/TOPOLOGY.md) |
+| The full "where does this task go" table *(if present)* | [`docs/ROUTING.md`](docs/ROUTING.md) |
+| A visual map *(optional, for humans)* | `system_chart.html` |
+
+## Keeping it current
+
+After a major change in any {{REPO_OR_FOLDER}}, update the relevant doc here (and that
+{{REPO_OR_FOLDER}}'s own `AGENTS.md`). See `docs/CONVENTIONS.md` → living docs.

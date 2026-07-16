@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apply Constellation"
+  short_description: "Map and document any new or existing project"
+  default_prompt: "Use $apply-constellation to map this project and create the smallest useful agent guidance."

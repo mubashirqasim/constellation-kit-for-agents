@@ -1,0 +1,44 @@
+# Data contracts - the only coupling between components
+
+There are exactly **{{N_CONTRACTS}}** machine-enforced interface(s) in {{PROJECT}}. Touch
+either side of one and you must update the other. Everything else in each repo is private.
+
+<!-- KIT:REPEAT one section per contract -->
+---
+
+## Contract {{CONTRACT_LETTER}} - {{CONTRACT_NAME}}  ({{PRODUCER}} → {{CONSUMER}})
+
+{{CONTRACT_ONE_LINER}}
+
+| | |
+|---|---|
+| **Producer / writer** | {{CONTRACT_PRODUCER_DETAIL}} |
+| **Consumer / reader** | {{CONTRACT_CONSUMER_DETAIL}} |
+| **Schema / spec owner** | **{{CONTRACT_OWNER}}** - {{CONTRACT_OWNER_PATH}} |
+| **Transport** | {{CONTRACT_TRANSPORT}} (DB table / queue / HTTP / file / shared schema). Env: {{CONTRACT_ENV}}. |
+| **Enforcement** | {{CONTRACT_ENFORCEMENT}} (contract test / JSON schema / typed client / CI / none-yet). |
+| **Fallback** | {{CONTRACT_FALLBACK_OR_NA}}. |
+
+**Change protocol:** this is one change, not a sequence of follow-up tickets -
+1. update this contract document and the owning schema/spec at **{{CONTRACT_OWNER_PATH}}**,
+2. update the producer/writer (**{{PRODUCER}}**),
+3. update the consumer/reader (**{{CONSUMER}}**) and any compatibility/migration path,
+4. update and run **{{CONTRACT_ENFORCEMENT}}** plus fixtures/typed clients,
+5. update affected `AGENTS.md` routing/ownership notes and release/deploy both sides safely.
+<!-- /KIT:REPEAT -->
+
+---
+
+## Secrets / env that span the contracts
+
+Never committed (in `.env` / `.Renviron` on each machine). See `TOPOLOGY.md` for which machine
+holds which.
+
+<!-- KIT:REPEAT one bullet per secret group -->
+- **{{SECRET_GROUP}}:** {{SECRET_VARS}}.
+<!-- /KIT:REPEAT -->
+
+## What looks shared but is NOT
+
+{{NOT_SHARED_NOTE}}. These are separate implementations by design - do not merge them into a
+shared library without a deliberate decision.

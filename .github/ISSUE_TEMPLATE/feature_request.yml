@@ -1,0 +1,48 @@
+name: Feature request
+description: Propose a portable improvement for agentic coders.
+title: "[Idea]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the general problem, not one private project's architecture. Sanitized examples are welcome.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: What recurring agentic-coding problem is not handled well today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed improvement
+      description: What should change in the method, templates, skills, prompts, examples, or visuals?
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      multiple: true
+      options:
+        - New projects
+        - Existing projects
+        - Simple repos
+        - Single-repo constellations
+        - Multi-repo constellations
+        - All shapes
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or tradeoffs
+      description: What else did you consider, and what could this make more complex?
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Public-safety check
+      options:
+        - label: This proposal and its examples are safe to publish.
+          required: true

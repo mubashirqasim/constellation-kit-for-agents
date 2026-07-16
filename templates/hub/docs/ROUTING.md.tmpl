@@ -1,0 +1,34 @@
+# Routing - where does this task go?
+
+<!-- KIT: On-demand doc (full hub only). The common rows live in `../AGENTS.md`; generate this
+     full table only when the routing rows there overflow the 10-second scan. -->
+
+Find the row that matches what you want to do, open that {{REPO_OR_FOLDER}}, and follow its
+`AGENTS.md`. Rows marked **both** touch a contract - change both sides (see `DATA_CONTRACTS.md`).
+
+## By intent
+
+<!-- KIT:REPEAT one row per common single-repo task -->
+| I want to... | Repo | Where |
+|--------------|------|-------|
+| {{TASK}} | `{{TASK_REPO}}` | {{TASK_FILES}} |
+<!-- /KIT:REPEAT -->
+
+## Cross-repo (touch a contract)
+
+<!-- KIT:REPEAT one row per cross-repo task -->
+| I want to... | Change **both** | Then |
+|--------------|-----------------|------|
+| {{XREPO_TASK}} | {{XREPO_BOTH}} | {{XREPO_THEN}} |
+<!-- /KIT:REPEAT -->
+
+## System-level (stay in this hub)
+
+| I want to... | Here |
+|--------------|------|
+| Understand the whole system | `README.md`, `system_chart.html`, `docs/CONSTELLATION.md` |
+| Find a machine, scheduler, or env var | `docs/TOPOLOGY.md` |
+| Check go-live / system status | `ROADMAP.md` |
+| Learn the shared conventions | `docs/CONVENTIONS.md` |
+
+> Rule of thumb: {{ROUTING_RULE_OF_THUMB}}

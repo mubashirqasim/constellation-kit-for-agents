@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- KIT: OPTIONAL, human-facing only - not agent context. Skip it for a lite hub. A self-contained
+     system map: duplicate the .repo and .contract blocks per component/contract, or ask Claude to
+     regenerate it from AGENTS.md + DATA_CONTRACTS.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{PROJECT}} - system map</title>
+<style>
+  :root{
+    --bg:#0B1A2E; --panel:#12263F; --panelHi:#16304F; --border:#24436A;
+    --ink:#EAF2FB; --body:#B9CCE0; --muted:#7D93AB; --faint:#55708C;
+    --orange:#F5862E; --blue:#4DA3FF; --green:#3FB950; --teal:#56D4DD; --purple:#B07CFF;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",Calibri,system-ui,sans-serif;line-height:1.5}
+  .wrap{max-width:1100px;margin:0 auto;padding:40px 28px 64px}
+  .bar{height:5px;background:var(--orange);border-radius:3px;margin-bottom:28px}
+  h1{font-family:Consolas,monospace;letter-spacing:1px;margin:0 0 4px}
+  .sub{color:var(--body);margin:0 0 28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .repo{background:var(--panel);border:1px solid var(--border);border-left:5px solid var(--blue);
+    border-radius:10px;padding:16px 18px}
+  .repo h3{font-family:Consolas,monospace;margin:0 0 2px;font-size:15px}
+  .role{font-family:Consolas,monospace;font-size:10px;letter-spacing:1px;color:var(--muted);
+    text-transform:uppercase;margin-bottom:8px}
+  .repo p{margin:0;color:var(--body);font-size:13.5px}
+  .meta{color:var(--faint);font-family:Consolas,monospace;font-size:11px;margin-top:10px}
+  h2{font-family:Consolas,monospace;color:var(--orange);font-size:15px;letter-spacing:1px;
+    margin:36px 0 14px;text-transform:uppercase}
+  .contract{background:var(--panelHi);border:1px solid var(--border);border-left:5px solid var(--green);
+    border-radius:10px;padding:14px 18px;margin-bottom:12px}
+  .contract b{color:var(--green);font-family:Consolas,monospace}
+  .contract .flow{font-family:Consolas,monospace;color:var(--muted);font-size:12px}
+  .foot{color:var(--faint);font-family:Consolas,monospace;font-size:11px;margin-top:40px;
+    text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"></div>
+  <h1>{{PROJECT}}</h1>
+  <p class="sub">{{PROJECT_PURPOSE}} — {{N_REPOS}} repos + hub, {{N_CONTRACTS}} contract(s).</p>
+
+  <h2>// The constellation</h2>
+  <div class="grid">
+    <!-- KIT:REPEAT one .repo per component -->
+    <div class="repo" style="border-left-color:{{REPO_COLOR}}">
+      <h3 style="color:{{REPO_COLOR}}">{{REPO_NAME}}</h3>
+      <div class="role">{{REPO_ROLE}}</div>
+      <p>{{REPO_ONE_LINER}}</p>
+      <div class="meta">{{REPO_STACK}} · {{REPO_BRANCHES}}</div>
+    </div>
+    <!-- /KIT:REPEAT -->
+  </div>
+
+  <h2>// The contracts (the only coupling)</h2>
+  <!-- KIT:REPEAT one .contract per contract -->
+  <div class="contract">
+    <b>{{CONTRACT_NAME}}</b>
+    <div class="flow">{{PRODUCER}} → {{CONSUMER}} · owner: {{CONTRACT_OWNER}} · {{CONTRACT_ENFORCEMENT}}</div>
+  </div>
+  <!-- /KIT:REPEAT -->
+
+  <div class="foot">{{HUB_DIR}} · updated {{DATE}} · open first for anything crossing a boundary</div>
+</div>
+</body>
+</html>

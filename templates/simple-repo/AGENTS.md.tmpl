@@ -1,0 +1,65 @@
+# {{PROJECT}}
+
+{{PROJECT_PURPOSE}}
+
+This root `AGENTS.md` is the canonical guide for humans and AI agents working in this repository.
+Provider-specific instruction files, if present, point here and do not duplicate these rules.
+
+<!-- KIT: include only when the project has sensitive data or consequential outward actions. -->
+## Guardrails
+
+{{GUARDRAILS_BLOCK}}
+<!-- KIT: end optional guardrails -->
+
+## Scope and ownership
+
+**This repository owns:** {{PROJECT_OWNS}}
+
+**It does not own:** {{PROJECT_DOES_NOT_OWN_OR_NA}}
+
+<!-- KIT: include only when nested AGENTS.md files exist. -->
+### Scoped guidance
+
+The nearest `AGENTS.md` applies to work in its folder. Shared guardrails and repository-wide rules
+here still apply.
+
+<!-- KIT:REPEAT one row per scoped guide -->
+| Path | Owns | Read for |
+|------|------|----------|
+| `{{SCOPE_PATH}}` | {{SCOPE_OWNS}} | `{{SCOPE_PATH}}/AGENTS.md` |
+<!-- /KIT:REPEAT -->
+
+## Read first
+
+{{READ_FIRST_FILES_OR_NA}}
+
+## Structure
+
+```
+{{PROJECT_STRUCTURE}}
+```
+
+## Run and verify
+
+```text
+{{RUN_AND_VERIFY_COMMANDS}}
+```
+
+{{ENVIRONMENT_LIMITS_OR_NA}}
+
+## Data, artifacts, and secrets
+
+- **Source-of-truth inputs:** {{SOURCE_INPUTS}}
+- **Generated outputs:** {{GENERATED_OUTPUTS_AND_REGEN_COMMAND}}
+- **Private/local-only data:** {{PRIVATE_DATA_POLICY_OR_NA}}
+- **Secrets:** {{SECRETS_POLICY}}
+
+## Working rules
+
+- {{LOCAL_CONVENTIONS}}
+- Outward-facing or destructive actions: {{APPROVAL_GATES}}
+- If a documented fact becomes false, update this guide in the same change.
+
+## Definition of done
+
+{{DEFINITION_OF_DONE}}

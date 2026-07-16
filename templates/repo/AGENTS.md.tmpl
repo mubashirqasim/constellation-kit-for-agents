@@ -1,0 +1,86 @@
+# {{REPO_TITLE}} - Agent Guide
+
+Canonical guidance for humans and AI agents working in this {{REPO_OR_FOLDER}}. Provider-specific
+files, if present, point here; this is the source of truth for this scope.
+
+## Constellation - you are in `{{REPO_NAME}}`
+
+One of **{{N_REPOS}} sibling {{REPO_OR_FOLDER_PLURAL}}** in the {{PROJECT}} system. System-level
+docs (the map, contracts, topology, routing, guardrails) live in the hub: **`../{{HUB_DIR}}`** -
+read it for anything that crosses a boundary.
+
+The nearest nested `AGENTS.md` may specialize local commands and conventions. System guardrails,
+routing, topology, and contract rules from the hub still apply.
+
+<!-- KIT:REPEAT one row per OTHER sibling -->
+| Sibling | Role | Go there for |
+|---------|------|--------------|
+| `{{OTHER_REPO}}` | {{OTHER_ROLE}} | {{OTHER_GO_FOR}} |
+<!-- /KIT:REPEAT -->
+
+**This {{REPO_OR_FOLDER}} owns:** {{REPO_OWNS}}. **It does NOT own / do:** {{REPO_NOT_OWNS}} (→
+that's `{{REPO_NOT_OWNS_SIBLING}}`). **Contract(s) it touches:** {{REPO_CONTRACTS}}. See
+`../{{HUB_DIR}}/docs/DATA_CONTRACTS.md`.
+
+<!-- KIT: include ONLY for sensitive/regulated domains - the 1-2 guardrails most relevant HERE
+     (full set in ../{{HUB_DIR}}/AGENTS.md + docs/CONVENTIONS.md). Delete otherwise. -->
+**Guardrails that bite here:** {{REPO_GUARDRAILS_OR_EMPTY}}
+
+## What this project is
+
+{{REPO_WHAT}}
+
+## Scope boundary - read this first
+
+{{REPO_SCOPE_BOUNDARY}}
+
+## Stack
+
+{{REPO_STACK_DETAIL}}
+
+## Read first
+
+{{REPO_READ_FIRST_FILES}}
+
+## Run locally
+
+```
+{{REPO_RUN_COMMANDS}}
+```
+
+## Verify
+
+```text
+{{REPO_VERIFY_COMMANDS}}
+```
+
+{{REPO_ENVIRONMENT_LIMITS_OR_NA}}
+
+## Structure
+
+```
+{{REPO_STRUCTURE}}
+```
+
+## The contract(s) - the only coupling
+
+{{REPO_CONTRACT_DETAIL}}  <!-- what it reads/writes, who owns the schema, the change protocol -->
+
+## Data, artifacts, and secrets
+
+- **Source-of-truth inputs:** {{REPO_SOURCE_INPUTS}}
+- **Generated outputs:** {{REPO_GENERATED_OUTPUTS_AND_REGEN}}
+- **Private/local-only data:** {{REPO_PRIVATE_DATA_POLICY_OR_NA}}
+- **Secrets:** {{REPO_SECRETS_POLICY}}
+
+## Conventions
+
+- Follow the system conventions in `../{{HUB_DIR}}/docs/CONVENTIONS.md` (guardrails, house style,
+  git, secrets).
+- {{REPO_LOCAL_CONVENTIONS}}
+- Outward-facing or destructive actions: {{REPO_APPROVAL_GATES}}
+
+## Definition of done
+
+{{REPO_DEFINITION_OF_DONE}}. Update this `AGENTS.md` when its facts change. If a contract changes,
+move the hub contract doc, owner/schema, producer, consumer, tests, and affected guides together.

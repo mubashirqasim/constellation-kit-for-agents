@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- KIT: OPTIONAL, human-facing only - not agent context. Per-repo architecture picture; duplicate
+     .node blocks per internal component. Keep it simple; the system-wide picture is the hub's
+     system_chart.html. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{REPO_NAME}} - architecture</title>
+<style>
+  :root{--bg:#0B1A2E;--panel:#12263F;--border:#24436A;--ink:#EAF2FB;--body:#B9CCE0;
+    --muted:#7D93AB;--faint:#55708C;--accent:{{REPO_COLOR}};}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",Calibri,system-ui,sans-serif;line-height:1.5}
+  .wrap{max-width:1000px;margin:0 auto;padding:40px 28px 64px}
+  .bar{height:5px;background:var(--accent);border-radius:3px;margin-bottom:26px}
+  h1{font-family:Consolas,monospace;margin:0 0 2px}
+  .sub{color:var(--body);margin:0 0 8px}
+  .link{color:var(--faint);font-family:Consolas,monospace;font-size:12px;margin-bottom:26px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .node{background:var(--panel);border:1px solid var(--border);border-left:5px solid var(--accent);
+    border-radius:10px;padding:14px 16px}
+  .node h3{font-family:Consolas,monospace;margin:0 0 6px;font-size:14px;color:var(--accent)}
+  .node p{margin:0;color:var(--body);font-size:13px}
+  .foot{color:var(--faint);font-family:Consolas,monospace;font-size:11px;margin-top:36px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar"></div>
+  <h1>{{REPO_NAME}}</h1>
+  <p class="sub">{{REPO_ONE_LINER}}</p>
+  <p class="link">part of {{PROJECT}} · hub: ../{{HUB_DIR}} · role: {{REPO_ROLE}}</p>
+  <div class="grid">
+    <!-- KIT:REPEAT one .node per internal component/module -->
+    <div class="node">
+      <h3>{{NODE_NAME}}</h3>
+      <p>{{NODE_DESC}}</p>
+    </div>
+    <!-- /KIT:REPEAT -->
+  </div>
+  <div class="foot">{{REPO_NAME}} · updated {{DATE}}</div>
+</div>
+</body>
+</html>

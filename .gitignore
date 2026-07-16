@@ -1,0 +1,8 @@
+# The kit itself is docs+templates only - nothing secret here.
+# But projects generated FROM it will have these; keep the habit.
+.env
+.Renviron
+node_modules/
+*.log
+.DS_Store
+.claude/

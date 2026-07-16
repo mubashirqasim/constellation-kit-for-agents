@@ -1,0 +1,48 @@
+# Topology - machines, schedulers, env, deploy
+
+<!-- KIT: On-demand doc (full hub only). Generate it when there is more than one machine, a real
+     scheduler, or non-trivial secrets/deploy. A single-box, no-scheduler system needs only a
+     one-line topology summary in AGENTS.md - skip this file. -->
+
+Where each piece runs, what triggers it, and which secrets live where. (Single-repo, single-box
+systems: this is often just "one machine runs everything; secrets in a local `.env`.")
+
+## Machines
+
+<!-- KIT:REPEAT one section per machine/environment -->
+### {{MACHINE_INDEX}}. {{MACHINE_NAME}}
+{{MACHINE_DESCRIPTION}}. {{MACHINE_ONLY_PLACE_NOTE_OR_NA}}
+
+Runs:
+- {{MACHINE_RUNS_ITEM}}
+
+Env here ({{MACHINE_ENV_FILE}}): {{MACHINE_ENV_VARS}}.
+<!-- /KIT:REPEAT -->
+
+### External services
+<!-- KIT:REPEAT one bullet per external service -->
+- **{{SERVICE_NAME}}** - {{SERVICE_ROLE}} {{SERVICE_KEY_NOTE_OR_NA}}.
+<!-- /KIT:REPEAT -->
+
+## Data flow at runtime
+
+<!-- KIT:REPEAT one numbered step per flow -->
+1. {{FLOW_STEP}}
+<!-- /KIT:REPEAT -->
+
+## Deploy
+
+<!-- KIT:REPEAT one row per component -->
+| {{REPO_OR_FOLDER_TITLE}} | Deploy | Branch |
+|------|--------|--------|
+| {{REPO_NAME}} | {{REPO_DEPLOY}} | {{REPO_BRANCHES}} |
+<!-- /KIT:REPEAT -->
+
+<!-- KIT: If a component is a runnable server/app you want to preview, note its
+     `.claude/launch.json` config name here (name / runtimeExecutable / port), so agents can start
+     it with the preview tooling instead of guessing the run command. Omit for non-runnable parts. -->
+{{LAUNCH_CONFIG_NOTE_OR_NA}}
+
+## Provisioning status (go-live)
+
+Tracked in `ROADMAP.md`. Outstanding: {{PROVISIONING_SUMMARY}}.
